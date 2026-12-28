@@ -109,7 +109,7 @@ resource "aws_iam_role_policy" "vpc" {
           "ec2:DescribeSecurityGroups",
           "ec2:DescribeVpcs"
         ]
-        Resource = "*"
+        Resource = "*" # NOSONAR terraform:S6304 CodeBuild VPC access needs EC2 describe and ENI actions, whose targets are not known in advance.
       },
       {
         Sid      = "AllowENIPermission"
